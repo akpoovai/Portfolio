@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Poovai AK — Portfolio</title>
+  <meta name="description" content="Poovai AK — Frontend Developer & UI/UX Designer. Projects, skills, and contact." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b0d12;
+      --card:#12151c;
+      --muted:#9aa4b2;
+      --text:#e9edf3;
+      --accent:#7c5cff;
+      --chip:#151a23;
+      --chip-br:#233044;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,"Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text); background:radial-gradient(1200px 600px at 80% -10%, rgba(124,92,255,.15), transparent 60%), radial-gradient(1000px 500px at 0% 0%, rgba(46,173,255,.12), transparent 60%), var(--bg);
+      line-height:1.6;
+    }
+    a{color:var(--text); text-decoration:none}
+    .container{max-width:1120px; margin:0 auto; padding:24px}
+    header{position:sticky; top:0; backdrop-filter:saturate(1.4) blur(8px); background:linear-gradient(180deg, rgba(11,13,18,.85), rgba(11,13,18,.65)); border-bottom:1px solid rgba(124,92,255,.15); z-index:50}
+    .nav{display:flex; align-items:center; justify-content:space-between; gap:16px}
+    .brand{font-weight:800; letter-spacing:.3px}
+    .brand .dot{color:var(--accent)}
+    .navlinks{display:flex; gap:18px; flex-wrap:wrap}
+    .btn{display:inline-block; padding:10px 14px; border:1px solid rgba(124,92,255,.35); border-radius:12px; font-weight:600; cursor:pointer}
+    .btn:hover{background:rgba(124,92,255,.08); border-color:rgba(124,92,255,.7)}
+    .btn.accent{background:var(--accent); border-color:var(--accent); color:white}
+    .btn.accent:hover{filter:brightness(.95)}
+    .hero{padding:72px 0 32px}
+    .hero h1{font-size:clamp(28px,4vw,44px); line-height:1.15; margin:0 0 10px}
+    .hero h2{font-size:clamp(16px,2.3vw,20px); font-weight:600; color:#cfd6e3; margin:0 0 24px}
+    .hero .actions{display:flex; gap:12px; flex-wrap:wrap}
+    section{padding:28px 0}
+    .section-title{font-size:18px; font-weight:800; letter-spacing:.3px; margin-bottom:14px}
+    .card{background:var(--card); border:1px solid rgba(255,255,255,.06); border-radius:16px; padding:18px}
+    .about p{color:#c3ccda; margin:0}
+    .chips{display:flex; gap:10px; flex-wrap:wrap}
+    .chip{background:var(--chip); border:1px solid var(--chip-br); padding:8px 12px; border-radius:999px; font-size:14px}
+    .grid{display:grid; gap:16px}
+    @media(min-width:1000px){.grid.cols-3{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:640px) and (max-width:999px){.grid.cols-3{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:639px){.grid.cols-3{grid-template-columns:1fr}}
+    .project .title{font-weight:700; margin-bottom:6px}
+    .project .meta{font-size:14px; color:var(--muted); margin-top:8px}
+    .project a.link{display:inline-block; margin-top:10px; font-weight:600; color:#bfc9ff}
+    .project a.link:hover{text-decoration:underline}
+    .list{display:flex; flex-direction:column; gap:10px}
+    .list a{color:#b7c3ff}
+    .contact .row{display:flex; gap:12px; flex-wrap:wrap}
+    .contact .row a{border:1px solid rgba(124,92,255,.35); padding:10px 12px; border-radius:12px}
+    .contact .row a:hover{background:rgba(124,92,255,.08)}
+    footer{padding:36px 0 60px; color:var(--muted); font-size:14px}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .underline{position:relative; display:inline-block}
+    .underline::after{content:""; position:absolute; left:0; bottom:-2px; width:100%; height:4px; background:linear-gradient(90deg, var(--accent), #2eadff); border-radius:2px; opacity:.4}
+    @media(prefers-reduced-motion:no-preference){
+      [data-reveal]{opacity:0; transform:translateY(10px); transition:.5s ease}
+      [data-reveal].reveal-in{opacity:1; transform:none}
+    }
+
+    /* Responsive image styling */
+    .responsive-image { width: 100%; height: auto; display: block; border-radius: 8px; }
+
+    /* Certificates image gallery */
+    .img-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .img-grid a {
+      flex: 1 1 calc(33.333% - 12px);
+    }
+    @media (max-width: 800px) {
+      .img-grid a {
+        flex: 1 1 calc(50% - 12px);
+      }
+    }
+    @media (max-width: 500px) {
+      .img-grid a {
+        flex: 1 1 100%;
+      }
+    }
+
+    /* Resume modal lightbox */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 100;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.8);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      position: relative;
+      max-width: 90%;
+      max-height: 90%;
+    }
+    .modal-content img {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+    .close {
+      position: absolute;
+      top: 12px; right: 16px;
+      font-size: 24px;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">Poovai<span class="dot">.</span>AK</div>
+      <nav class="navlinks" aria-label="Primary">
+        <a href="#about" class="btn">About</a>
+        <a href="#skills" class="btn">Skills</a>
+        <a href="#projects" class="btn">Projects</a>
+        <a href="#certificates" class="btn">Certificates</a>
+        <a href="#contact" class="btn accent">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="top">
+      <h1 data-reveal>Hey, I'm <span class="underline">Poovai</span> — Frontend Developer & UI/UX Designer</h1>
+      <h2 data-reveal>I build responsive, user-friendly interfaces that blend clean design with efficient code. Focused on seamless digital experiences that balance functionality and aesthetics.</h2>
+      <div class="actions" data-reveal>
+        <a class="btn accent" href="mailto:poovai.ak18@gmail.com">Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/poovai-ak-7a5950330" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="btn" href="https://github.com/akpoovai" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="btn" id="resume-btn">Resume</a>
+      </div>
+    </section>
+
+    <section id="about" class="about" aria-labelledby="about-h">
+      <h3 id="about-h" class="section-title">About</h3>
+      <div class="card" data-reveal>
+        <p>Currently a pre-final year CSE student at Sathyabama Institute of Science and Technology. I specialize in building responsive, user-friendly interfaces that combine clean design with efficient code. I'm focused on delivering seamless digital experiences that balance functionality and aesthetics.</p>
+      </div>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-h">
+      <h3 id="skills-h" class="section-title">Skills</h3>
+      <div class="card" data-reveal">
+        <div class="chips">
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">UI/UX</span>
+          <span class="chip">JavaScript</span>
+          <span class="chip">React</span>
+          <span class="chip">Python</span>
+          <span class="chip">SQL</span>
+          <span class="chip">Figma</span>
+          <span class="chip">Adobe Illustrator</span>
+          <span class="chip">Adobe Photoshop</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" aria-labelledby="projects-h">
+      <h3 id="projects-h" class="section-title">Projects</h3>
+      <div class="grid cols-3">
+        <!-- Project cards -->
+        <article class="card project" data-reveal><div class="title">Figma — Simple Course Project (VOUGEai)</div><div class="meta">Prototype</div><a class="link" href="https://www.figma.com/proto/cfpfGmxnQ40KFgPCv78Ste/VOUGEai?page-id=52%3A54&node-id=84-2&starting-point-node-id=52%3A56&t=z0onbfN6wSkuXATh-1" target="_blank" rel="noreferrer">Open prototype →</a></article>
+        <article class="card project" data-reveal><div class="title">Udemy Clone</div><div class="meta">Web • GitHub Pages</div><a class="link" href="https://akpoovai.github.io/udemy_clone/" target="_blank" rel="noreferrer">Live site →</a></article>
+        <article class="card project" data-reveal><div class="title">Trip Advisor Clone</div><div class="meta">Web • GitHub Pages</div><a class="link" href="https://akpoovai.github.io/trip_advicesor/" target="_blank" rel="noreferrer">Live site →</a></article>
+        <article class="card project" data-reveal><div class="title">Greenden Clone</div><div class="meta">Web • GitHub Pages</div><a class="link" href="https://akpoovai.github.io/greenden/" target="_blank" rel="noreferrer">Live site →</a></article>
+        <article class="card project" data-reveal><div class="title">Responsive Login Page</div><div class="meta">Web • GitHub Pages</div><a class="link" href="https://akpoovai.github.io/Simple_Form/" target="_blank" rel="noreferrer">Live demo →</a></article>
+        <article class="card project" data-reveal><div class="title">Defy 25 Hackathon — Find & Earn</div><div class="meta">Figma design</div><a class="link" href="https://www.figma.com/design/E1Aqoy7yLYJ4jlcHFs25a6/Defy-25?node-id=1-2&t=H9blyJTHjX17ojMe-1" target="_blank" rel="noreferrer">View design →</a></article>
+        <article class="card project" data-reveal><div class="title">TechnoSummit '25 — F1 TS</div><div class="meta">Figma design</div><a class="link" href="https://www.figma.com/design/Hoe4fG88U4YrUnCWBZSoLv/F1-TS?node-id=0-1&t=0axWh7v2bqCvN3Hk-1" target="_blank" rel="noreferrer">View design →</a></article>
+      </div>
+    </section>
+
+    <section id="certificates" aria-labelledby="certs-h">
+      <h3 id="certs-h" class="section-title">Certificates</h3>
+      <div class="card" data-reveal>
+        <div class="img-grid">
+          <!-- Replace src with your certificate thumbnail and href with full-size image -->
+          <a href="cert-resume-figma-full.jpg" target="_blank"><img src="./figma.png" alt="Figma Certificate" class="responsive-image"><p>Figma</p></a>
+          <a href="cert-resume-ai-full.jpg" target="_blank"><img src="./adobe.png" alt="Adobe Illustrator Certificate" class="responsive-image"><p>Adobe Illustrator</p></a>
+          <a href="cert-resume-deloitte-full.jpg" target="_blank"><img src="./Deloitte.png" alt="Deloitte Data Analytics Certificate" class="responsive-image"><p>Deloitte - Data Analytics</p></a>
+          <a href="cert-resume-guvi-htmlcss-full.jpg" target="_blank"><img src="./HTML CSS GUVI HCL.png" alt="HTML & CSS – GUVI Certificate" class="responsive-image"><p>HTML & CSS - GUVI</p></a>
+          <a href="cert-resume-guvi-oraclesql-full.jpg" target="_blank"><img src="./GUVI - Oracle SQL.png" alt="Oracle SQL – GUVI Certificate" class="responsive-image"><p>Oracle SQL - GUVI</p></a>
+          <a href="cert-resume-udemy-sql-full.jpg" target="_blank"><img src="./udemy sql.png" alt="SQL – Udemy Certificate" class="responsive-image"><p>SQL - Udemy</p></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <h3 id="contact-h" class="section-title">Contact</h3>
+      <div class="card" data-reveal>
+        <div class="row">
+          <a href="mailto:poovai.ak18@gmail.com" aria-label="Email">📧 poovai.ak18@gmail.com</a>
+          <a href="https://www.linkedin.com/in/poovai-ak-7a5950330" target="_blank" rel="noreferrer" aria-label="LinkedIn">🔗 LinkedIn</a>
+          <a href="https://github.com/akpoovai" target="_blank" rel="noreferrer" aria-label="GitHub">💻 GitHub</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>© <span id="y"></span> Poovai AK • </div>
+    </footer>
+  </main>
+
+  <!-- Resume Modal -->
+  <div id="resume-modal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img src="./resume.png" alt="Resume" class="responsive-image">
+    </div>
+  </div>
+
+  <script>
+    // Reveal animation
+    const reveal = () => document.querySelectorAll('[data-reveal]').forEach(el => {
+      requestAnimationFrame(() => el.classList.add('reveal-in'));
+    });
+    window.addEventListener('load', reveal);
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // Modal functionality
+    const modal = document.getElementById('resume-modal');
+    const btn = document.getElementById('resume-btn');
+    const span = modal.querySelector('.close');
+    btn.onclick = () => modal.style.display = 'flex';
+    span.onclick = () => modal.style.display = 'none';
+    window.onclick = (e) => { if (e.target === modal) modal.style.display = 'none'; };
+  </script>
+</body>
+</html>  
